@@ -1,0 +1,15 @@
+Automated practice checks | temporary SQLite and Flask test client
+users.id 1 | password_hash scrypt:32768:8:1 | length 162 | plaintext match False | password verification True
+Identity | Request | Expected | Observed | State after request
+Owner | POST /recipes | 201 | 201 | created /recipes/4
+Guest | PATCH /recipes/4 | 401 | 401 | identical owner read and DB rows
+Expired | PATCH /recipes/4 | 401 | 401 | identical owner read and DB rows
+Reader | PATCH /recipes/4 | 403 | 403 | identical owner read and DB rows
+Guest | DELETE /recipes/4 | 401 | 401 | identical owner read and DB rows
+Reader | DELETE /recipes/4 | 403 | 403 | identical owner read and DB rows
+Reader | GET /recipes/4 | 404 | 404 | identical owner read and DB rows
+Owner | PATCH /recipes/4 | 200 | 200 | Apple pie to Pear pie, other fields identical
+Reader | GET /admin/users | 403 | 403 | unchanged; no user data
+Admin | GET /admin/users | 200 | 200 | unchanged; 3 users, id/username/role only
+Owner | DELETE /recipes/4 | 204 | 204 | subsequent GET 404, row gone
+All listed expectations matched. Applies only to these local cases.
